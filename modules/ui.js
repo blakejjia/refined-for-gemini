@@ -111,8 +111,194 @@ window.Midnight.UI = {
         `;
         document.body.appendChild(modal);
 
-        // --- 3. EVENT LISTENERS ---
-        btn.addEventListener('click', (e) => { e.stopPropagation(); modal.style.display = (modal.style.display === 'block') ? 'none' : 'block'; });
+        // --- 3. DRAGGABLE SETTINGS BUTTON ---
+        const SETTINGS_POS_KEY = 'midnight-settings-pos';
+        const SETTINGS_EDGE_MARGIN = 15;
+        const SETTINGS_DEFAULT_TOP = 75;
+        const SETTINGS_DRAG_THRESHOLD = 4;
+        const SETTINGS_EDGE_SNAP = 8;
+
+        function getSettingsButtonSize() {
+            return { w: btn.offsetWidth || 42, h: btn.offsetHeight || 42 };
+        }
+
+        function clampSettingsButtonPosition(x, y) {
+            const { w, h } = getSettingsButtonSize();
+            return {
+                x: Math.min(Math.max(x, -w / 2), window.innerWidth - w / 2),
+                y: Math.min(Math.max(y, -h / 2), window.innerHeight - h / 2)
+            };
+        }
+
+        function setSettingsButtonPosition(x, y) {
+            const pos = clampSettingsButtonPosition(x, y);
+            btn.style.left = `${pos.x}px`;
+            btn.style.top = `${pos.y}px`;
+            btn.style.right = 'auto';
+            btn.style.bottom = 'auto';
+            return pos;
+        }
+
+        function getSettingsButtonPosition() {
+            return {
+                x: parseFloat(btn.style.left) || 0,
+                y: parseFloat(btn.style.top) || 0
+            };
+        }
+
+        function saveSettingsButtonPosition() {
+            try {
+                localStorage.setItem(SETTINGS_POS_KEY, JSON.stringify(getSettingsButtonPosition()));
+            } catch (e) {
+                // localStorage may be unavailable
+            }
+        }
+
+        function restoreSettingsButtonPosition() {
+            const { w } = getSettingsButtonSize();
+            let saved = null;
+            try {
+                saved = JSON.parse(localStorage.getItem(SETTINGS_POS_KEY) || 'null');
+            } catch (e) {
+                // Ignore invalid saved data
+            }
+
+            if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+                setSettingsButtonPosition(saved.x, saved.y);
+            } else {
+                setSettingsButtonPosition(window.innerWidth - SETTINGS_EDGE_MARGIN - w, SETTINGS_DEFAULT_TOP);
+            }
+        }
+
+        function snapSettingsButtonToEdge() {
+            const { w, h } = getSettingsButtonSize();
+            const { x, y } = getSettingsButtonPosition();
+            let nextX = x;
+            let nextY = y;
+
+            if (x <= SETTINGS_EDGE_SNAP) nextX = -w / 2;
+            else if (x + w >= window.innerWidth - SETTINGS_EDGE_SNAP) nextX = window.innerWidth - w / 2;
+
+            if (y <= SETTINGS_EDGE_SNAP) nextY = -h / 2;
+            else if (y + h >= window.innerHeight - SETTINGS_EDGE_SNAP) nextY = window.innerHeight - h / 2;
+
+            setSettingsButtonPosition(nextX, nextY);
+        }
+
+        function positionSettingsModal() {
+            if (modal.style.display !== 'block') return;
+
+            const margin = 10;
+            const rect = btn.getBoundingClientRect();
+            const modalWidth = modal.offsetWidth || 340;
+            const modalHeight = modal.offsetHeight || 0;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+
+            let left = rect.left < vw / 2 ? rect.left : rect.right - modalWidth;
+            left = Math.max(margin, Math.min(left, vw - modalWidth - margin));
+
+            let top = rect.bottom + 8;
+            if (top + modalHeight > vh - margin) top = rect.top - modalHeight - 8;
+            top = Math.max(margin, Math.min(top, vh - modalHeight - margin));
+
+            modal.style.left = `${Math.round(left)}px`;
+            modal.style.top = `${Math.round(top)}px`;
+            modal.style.right = 'auto';
+            modal.style.bottom = 'auto';
+            modal.style.transformOrigin = left < vw / 2 ? 'top left' : 'top right';
+        }
+
+        function toggleSettingsModal() {
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'block';
+                positionSettingsModal();
+            }
+        }
+
+        function setupSettingsButtonDrag() {
+            restoreSettingsButtonPosition();
+
+            let drag = null;
+            let suppressClick = false;
+
+            btn.addEventListener('pointerdown', (event) => {
+                if (event.pointerType === 'mouse' && event.button !== 0) return;
+                const pos = getSettingsButtonPosition();
+                drag = {
+                    pointerId: event.pointerId,
+                    startX: event.clientX,
+                    startY: event.clientY,
+                    originX: pos.x,
+                    originY: pos.y,
+                    moved: false
+                };
+                try {
+                    if (btn.setPointerCapture) btn.setPointerCapture(event.pointerId);
+                } catch (e) {
+                    // Pointer capture is best-effort
+                }
+            });
+
+            btn.addEventListener('pointermove', (event) => {
+                if (!drag || event.pointerId !== drag.pointerId) return;
+                const dx = event.clientX - drag.startX;
+                const dy = event.clientY - drag.startY;
+                if (!drag.moved && Math.hypot(dx, dy) < SETTINGS_DRAG_THRESHOLD) return;
+
+                if (!drag.moved) {
+                    drag.moved = true;
+                    btn.classList.add('midnight-dragging');
+                }
+                event.preventDefault();
+                setSettingsButtonPosition(drag.originX + dx, drag.originY + dy);
+                positionSettingsModal();
+            });
+
+            function finishDrag(event) {
+                if (!drag || (event && event.pointerId !== drag.pointerId)) return;
+                const moved = drag.moved;
+                try {
+                    if (btn.hasPointerCapture && btn.hasPointerCapture(drag.pointerId)) {
+                        btn.releasePointerCapture(drag.pointerId);
+                    }
+                } catch (e) {
+                    // Ignore release errors
+                }
+                drag = null;
+                btn.classList.remove('midnight-dragging');
+                if (moved) {
+                    snapSettingsButtonToEdge();
+                    saveSettingsButtonPosition();
+                    if (modal.style.display === 'block') positionSettingsModal();
+                    suppressClick = true;
+                    setTimeout(() => { suppressClick = false; }, 250);
+                }
+            }
+
+            btn.addEventListener('pointerup', finishDrag);
+            btn.addEventListener('pointercancel', finishDrag);
+            btn.addEventListener('click', (event) => {
+                if (suppressClick) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return;
+                }
+                toggleSettingsModal();
+            });
+
+            window.addEventListener('resize', () => {
+                const pos = getSettingsButtonPosition();
+                setSettingsButtonPosition(pos.x, pos.y);
+                positionSettingsModal();
+            });
+        }
+
+        setupSettingsButtonDrag();
+
+        // --- 4. EVENT LISTENERS ---
         document.getElementById('midnight-close-btn').addEventListener('click', () => { modal.style.display = 'none'; });
 
         // Tablar
