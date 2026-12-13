@@ -132,6 +132,7 @@ window.Midnight.UI = {
                 const newTheme = card.getAttribute('data-theme-id');
                 window.Midnight.Theme.list.forEach(t => document.body.classList.remove(t.id));
                 document.body.classList.add(newTheme);
+                window.Midnight.Theme.applyColorScheme(newTheme);
                 localStorage.setItem('midnight-active-theme', newTheme);
             });
         });

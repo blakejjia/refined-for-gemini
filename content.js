@@ -14,8 +14,9 @@ function mainLoop() {
     }
     // --- KRİTİK DÜZELTME BİTİŞİ ---
 
-    // 2. Dark Mode'u zorla ve gereksizleri temizle
-    window.Midnight.Theme.forceDark();
+    // 2. Seçilen temaya göre açık/koyu modu uygula ve gereksizleri temizle
+    // (Açık temalarda koyu moda zorlamak, menü ve hover yüzeylerini bozuyordu)
+    window.Midnight.Theme.applyColorScheme(savedTheme);
     window.Midnight.Theme.cleanUp();
 
     // 3. Arayüzü (Butonları) Enjekte Et

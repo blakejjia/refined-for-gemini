@@ -35,10 +35,42 @@ window.Midnight.Theme = {
         { id: 'theme-obsidian', name: 'Obsidian', image: 'images/obsidian.webp' } // En Koyu (Simsiyah)
     ],
 
-    forceDark: function () {
+    // Açık (light) temalar. Bu temalarda Google'ın kendi bileşenleri de
+    // açık modda kalmalı; aksi halde menüler, hover durumları ve
+    // "aşağı kaydır" butonu koyu yüzey + koyu yazı olarak okunamaz hale geliyor.
+    lightThemes: [
+        'theme-polar',
+        'theme-paper',
+        'theme-sky',
+        'theme-mint',
+        'theme-sakura',
+        'theme-lilac'
+    ],
+
+    isLightTheme: function (themeId) {
+        return this.lightThemes.includes(themeId);
+    },
+
+    applyColorScheme: function (themeId) {
         const body = document.body;
-        if (body.classList.contains('light-theme')) body.classList.remove('light-theme');
-        if (!body.classList.contains('dark-theme')) body.classList.add('dark-theme');
+        if (!body) return;
+
+        const isLight = this.isLightTheme(themeId);
+
+        body.classList.toggle('light-theme', isLight);
+        body.classList.toggle('dark-theme', !isLight);
+
+        // Tarayıcının yerel arayüzleri (scrollbar, form kontrolleri vb.)
+        // da seçilen temayla uyumlu olsun.
+        const root = document.documentElement;
+        const scheme = isLight ? 'light' : 'dark';
+        if (root && root.style.colorScheme !== scheme) {
+            root.style.setProperty('color-scheme', scheme);
+        }
+    },
+
+    forceDark: function () {
+        this.applyColorScheme('theme-cyberpunk');
     },
 
     cleanUp: function () {
