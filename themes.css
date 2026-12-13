@@ -11,6 +11,7 @@ body.theme-cyberpunk {
     --theme-accent-hover: #6d28d9;
     --theme-title: #c084fc;
     --theme-secondary: #2d1b4e;
+    --theme-on-accent: #ffffff;
 }
 
 body.theme-matrix {
@@ -22,6 +23,7 @@ body.theme-matrix {
     --theme-accent-hover: #00cc33;
     --theme-title: #00ff41;
     --theme-secondary: #0f2e0f;
+    --theme-on-accent: #000000;
 }
 
 body.theme-ocean {
@@ -33,6 +35,7 @@ body.theme-ocean {
     --theme-accent-hover: #0ea5e9;
     --theme-title: #7dd3fc;
     --theme-secondary: #1e293b;
+    --theme-on-accent: #000000;
 }
 
 body.theme-sunset {
@@ -44,6 +47,7 @@ body.theme-sunset {
     --theme-accent-hover: #f97316;
     --theme-title: #fdba74;
     --theme-secondary: #431407;
+    --theme-on-accent: #000000;
 }
 
 body.theme-dracula {
@@ -55,6 +59,7 @@ body.theme-dracula {
     --theme-accent-hover: #bd93f9;
     --theme-title: #50fa7b;
     --theme-secondary: #6272a4;
+    --theme-on-accent: #000000;
 }
 
 body.theme-forest {
@@ -66,6 +71,7 @@ body.theme-forest {
     --theme-accent-hover: #10b981;
     --theme-title: #6ee7b7;
     --theme-secondary: #064e3b;
+    --theme-on-accent: #000000;
 }
 
 body.theme-nebula {
@@ -77,6 +83,7 @@ body.theme-nebula {
     --theme-accent-hover: #c026d3;
     --theme-title: #f0abfc;
     --theme-secondary: #4a1d66;
+    --theme-on-accent: #000000;
 }
 
 body.theme-obsidian {
@@ -88,6 +95,7 @@ body.theme-obsidian {
     --theme-accent-hover: #cccccc;
     --theme-title: #ffffff;
     --theme-secondary: #222222;
+    --theme-on-accent: #000000;
 }
 
 body.theme-coffee {
@@ -99,6 +107,7 @@ body.theme-coffee {
     --theme-accent-hover: #b08968;
     --theme-title: #ede0d4;
     --theme-secondary: #3e2723;
+    --theme-on-accent: #000000;
 }
 
 body.theme-crimson {
@@ -110,6 +119,7 @@ body.theme-crimson {
     --theme-accent-hover: #dc2626;
     --theme-title: #fca5a5;
     --theme-secondary: #450a0a;
+    --theme-on-accent: #000000;
 }
 
 body.theme-2077 {
@@ -121,6 +131,7 @@ body.theme-2077 {
     --theme-accent-hover: #e6d808;
     --theme-title: #00f0ff;
     --theme-secondary: #2e2f3e;
+    --theme-on-accent: #000000;
 }
 
 body.theme-bloom {
@@ -132,6 +143,7 @@ body.theme-bloom {
     --theme-accent-hover: #d946ef;
     --theme-title: #f0abfc;
     --theme-secondary: #35223b;
+    --theme-on-accent: #000000;
 }
 
 /* --- HİBRİT / AÇIK RENK TEMALAR --- */
@@ -144,6 +156,7 @@ body.theme-nord {
     --theme-accent-hover: #81a1c1;
     --theme-title: #8fbcbb;
     --theme-secondary: #434c5e;
+    --theme-on-accent: #000000;
 }
 
 body.theme-amber {
@@ -155,6 +168,7 @@ body.theme-amber {
     --theme-accent-hover: #cca300;
     --theme-title: #ffd633;
     --theme-secondary: #262000;
+    --theme-on-accent: #000000;
 }
 
 body.theme-polar {
@@ -166,6 +180,7 @@ body.theme-polar {
     --theme-accent-hover: #bfdbfe;
     --theme-title: #1e293b;
     --theme-secondary: #f1f5f9;
+    --theme-on-accent: #1e293b;
 }
 
 body.theme-paper {
@@ -177,6 +192,7 @@ body.theme-paper {
     --theme-accent-hover: #d4a373;
     --theme-title: #433422;
     --theme-secondary: #eae0c8;
+    --theme-on-accent: #433422;
 }
 
 /* --- YENİ PASTEL / SOFT TEMALAR (DÜZELTİLDİ: ULTRA SOFT) --- */
@@ -192,6 +208,7 @@ body.theme-mint {
     --theme-accent-hover: #86efac;
     --theme-title: #15803d;
     --theme-secondary: #f0fdf4;
+    --theme-on-accent: #14532d;
     /* Ultra Soft Yeşil */
 }
 
@@ -205,6 +222,7 @@ body.theme-sakura {
     --theme-accent-hover: #f48fb1;
     --theme-title: #c2185b;
     --theme-secondary: #fff1f2;
+    --theme-on-accent: #880e4f;
     /* Ultra Soft Pembe */
 }
 
@@ -218,6 +236,7 @@ body.theme-sky {
     --theme-accent-hover: #90caf9;
     --theme-title: #1565c0;
     --theme-secondary: #f0f9ff;
+    --theme-on-accent: #0d47a1;
     /* Ultra Soft Mavi */
 }
 
@@ -231,6 +250,7 @@ body.theme-lilac {
     --theme-accent-hover: #ce93d8;
     --theme-title: #7b1fa2;
     --theme-secondary: #faf5ff;
+    --theme-on-accent: #4a148c;
     /* Ultra Soft Mor */
 }
 
