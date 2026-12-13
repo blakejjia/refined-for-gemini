@@ -18,6 +18,14 @@ function mainLoop() {
     window.Midnight.Theme.forceDark();
     window.Midnight.Theme.cleanUp();
 
+    // Quiz tam ekran paneli görünürken CSS kapsamı için body sınıfını güncelle.
+    // Panel kapandığında DOM'da kalabildiği için yüksekliğe bakıyoruz.
+    const quizOpen = [...document.querySelectorAll('learning-immersive-panel')]
+        .some(el => el.getBoundingClientRect().height > 0);
+    if (document.body.classList.contains('midnight-quiz-active') !== quizOpen) {
+        document.body.classList.toggle('midnight-quiz-active', quizOpen);
+    }
+
     // 3. Arayüzü (Butonları) Enjekte Et
     // ui.js içindeki inject fonksiyonu zaten hava durumunu vs. kontrol ediyor.
     window.Midnight.UI.inject();
