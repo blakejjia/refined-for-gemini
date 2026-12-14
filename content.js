@@ -7,11 +7,14 @@ function mainLoop() {
     // --- KRİTİK DÜZELTME BAŞLANGICI ---
     // Gemini sayfayı yenilediğinde bizim tema class'ımızı siliyor.
     // Biz burada: "Bak bakalım kayıtlı tema body'de var mı? Yoksa hemen ekle!" diyoruz.
-    const savedTheme = localStorage.getItem('midnight-active-theme') || 'theme-paper';
+    // Resolve the active theme from the saved light/dark pair + the system preference.
+    // (The class check below avoids re-applying the same theme on every loop.)
+    const savedTheme = window.Midnight.Theme.resolveTheme();
 
     if (!document.body.classList.contains(savedTheme)) {
-        window.Midnight.Theme.loadSaved();
+        window.Midnight.Theme.applyTheme(savedTheme);
     }
+    window.Midnight.Theme.watchSystem();
     // --- KRİTİK DÜZELTME BİTİŞİ ---
 
     // 2. Seçilen temaya göre açık/koyu modu uygula ve gereksizleri temizle
@@ -29,6 +32,7 @@ function mainLoop() {
 // Sayfa ilk açıldığında temayı yükle
 if (window.Midnight && window.Midnight.Theme) {
     window.Midnight.Theme.loadSaved();
+    window.Midnight.Theme.watchSystem();
 }
 
 // Döngüyü Başlat

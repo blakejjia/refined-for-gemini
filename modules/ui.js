@@ -17,16 +17,21 @@ window.Midnight.UI = {
         const modal = document.createElement('div');
         modal.id = 'midnight-settings-modal';
 
-        // Tema Listesi
-        const savedTheme = localStorage.getItem('midnight-active-theme') || 'theme-paper';
+        // Theme grid: one light + one dark selection, both follow the system theme.
+        const selection = window.Midnight.Theme.ensureSelection();
+        const currentTheme = localStorage.getItem('midnight-active-theme');
         let themeCardsHTML = '';
         window.Midnight.Theme.list.forEach(theme => {
-            const isActive = theme.id === savedTheme ? 'active' : '';
+            const scheme = window.Midnight.Theme.schemeOf(theme.id);
+            const isSelected = selection[scheme] === theme.id;
+            const isCurrent = isSelected && theme.id === currentTheme;
             const imgUrl = chrome.runtime.getURL(theme.image);
             themeCardsHTML += `
-                <div class="theme-card ${isActive}" data-theme-id="${theme.id}">
+                <div class="theme-card ${isSelected ? 'active' : ''} ${isCurrent ? 'is-current' : ''}"
+                     data-theme-id="${theme.id}" data-scheme="${scheme}">
                     <img src="${imgUrl}" class="theme-preview" alt="${theme.name}">
                     <div class="theme-name">${theme.name}</div>
+                    <span class="theme-slot-badge">${scheme === 'light' ? '&#9728;' : '&#9790;'}</span>
                 </div>`;
         });
 
@@ -55,6 +60,7 @@ window.Midnight.UI = {
 
             <div class="midnight-content-area">
                 <div id="tab-themes" class="midnight-tab-content active">
+                    <div class="midnight-theme-hint">Pick one light and one dark theme &mdash; the active one follows your system appearance. Select only one to keep it always.</div>
                     <div class="midnight-theme-grid">${themeCardsHTML}</div>
                 </div>
 
@@ -124,18 +130,52 @@ window.Midnight.UI = {
             document.getElementById(t.getAttribute('data-target')).classList.add('active');
         }));
 
-        // Tema Seçimi
+        // Theme selection: max one light + one dark, both follow the system theme.
+        function refreshThemeCards() {
+            const nextSelection = window.Midnight.Theme.getSelection();
+            const activeTheme = localStorage.getItem('midnight-active-theme');
+
+            modal.querySelectorAll('.theme-card').forEach(card => {
+                const themeId = card.getAttribute('data-theme-id');
+                const scheme = card.getAttribute('data-scheme');
+                const isSelected = nextSelection[scheme] === themeId;
+                card.classList.toggle('active', isSelected);
+                card.classList.toggle('is-current', isSelected && themeId === activeTheme);
+            });
+        }
+
         modal.querySelectorAll('.theme-card').forEach(card => {
             card.addEventListener('click', () => {
-                modal.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
-                card.classList.add('active');
-                const newTheme = card.getAttribute('data-theme-id');
-                window.Midnight.Theme.list.forEach(t => document.body.classList.remove(t.id));
-                document.body.classList.add(newTheme);
-                window.Midnight.Theme.applyColorScheme(newTheme);
-                localStorage.setItem('midnight-active-theme', newTheme);
+                const themeId = card.getAttribute('data-theme-id');
+                const scheme = card.getAttribute('data-scheme');
+                const nextSelection = window.Midnight.Theme.getSelection();
+
+                // Clicking the selected theme removes it; one theme per scheme max.
+                if (nextSelection[scheme] === themeId) {
+                    nextSelection[scheme] = null;
+                } else {
+                    nextSelection[scheme] = themeId;
+                }
+
+                // Never leave the user with no theme at all: fall back to the pair.
+                if (!nextSelection.light && !nextSelection.dark) {
+                    nextSelection.light = window.Midnight.Theme.DEFAULT_LIGHT_THEME;
+                    nextSelection.dark = window.Midnight.Theme.DEFAULT_DARK_THEME;
+                }
+
+                window.Midnight.Theme.saveSelection(nextSelection);
+                window.Midnight.Theme.applyResolved();
+                refreshThemeCards();
             });
         });
+
+        refreshThemeCards();
+
+        // Keep the "current" marker in sync when the system appearance changes.
+        const themeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (themeQuery && themeQuery.addEventListener) {
+            themeQuery.addEventListener('change', refreshThemeCards);
+        }
 
         // Modüler Hava Durumu Kontrolü (Manager) + Slider Gizleme Mantığı
         const weatherToggles = modal.querySelectorAll('.weather-toggle');
