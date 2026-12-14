@@ -139,10 +139,20 @@ window.Midnight.Theme = {
         const query = window.matchMedia('(prefers-color-scheme: dark)');
         if (!query) return;
 
-        const onChange = () => this.applyResolved();
-        if (query.addEventListener) query.addEventListener('change', onChange);
-        else if (query.addListener) query.addListener(onChange);
+        const sync = () => {
+            const themeId = this.resolveTheme();
+            if (themeId && !document.body.classList.contains(themeId)) {
+                this.applyTheme(themeId);
+            }
+        };
+
+        if (query.addEventListener) query.addEventListener('change', sync);
+        else if (query.addListener) query.addListener(sync);
+
+        // A change event can be missed (background tabs, DevTools emulation),
+        // so re-check the pair cheaply as a fallback.
         this.systemWatcher = query;
+        this.systemTimer = window.setInterval(sync, 3000);
     },
 
     applyColorScheme: function (themeId) {
