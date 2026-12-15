@@ -550,6 +550,93 @@ library-item-card mat-icon {
     background-color: var(--theme-bg) !important;
 }
 
+/* 4.5. Quiz / Sınav Paneli (Immersive Quiz)
+   Quiz sayfası aktif temanın arka planını kullanır. Kompakt pencerelerde
+   üstteki model/proje çubuğu kaldırılıp geri butonu "Question x / y"
+   sayacının soluna alınır; "Ask Gemini" alanı da gizlenir. */
+
+/* Quiz sayfası ve sohbet içindeki quiz kartı tema arka planını kullansın.
+   Aksi halde açık temalarda quiz bembeyaz kalıyordu. */
+learning-immersive-panel .outer-container.full-view-unified-quiz,
+learning-immersive-panel .container.latex.full-view-unified-quiz,
+quiz .quiz-size-animator {
+    background-color: var(--theme-bg) !important;
+}
+
+/* Quiz'in vurgu butonları (Next, Submit, Try again vb.) tema rengini kullansın.
+   Aksi halde açık temada siyah buton üzerinde koyu yazı kalıyordu. */
+quiz .gem-button-type-accent button,
+quiz .next-button button {
+    background-color: var(--theme-accent) !important;
+    color: var(--theme-on-accent) !important;
+    border: 1px solid var(--theme-border) !important;
+    --mdc-filled-button-container-color: var(--theme-accent) !important;
+    --mdc-filled-button-label-text-color: var(--theme-on-accent) !important;
+    --mat-filled-button-label-text-color: var(--theme-on-accent) !important;
+}
+
+quiz .gem-button-type-accent button *,
+quiz .next-button button * {
+    color: var(--theme-on-accent) !important;
+    fill: var(--theme-on-accent) !important;
+}
+
+/* Mobil quiz görünümünde geri butonu: model seçici gizlenir, geri butonu
+   soru sayacının hizasına taşınır. */
+body.midnight-quiz-active chat-app.mobile .side-nav-menu-button {
+    width: auto !important;
+    top: 14px !important;
+    left: 8px !important;
+    background-color: var(--theme-bg) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.10) !important;
+}
+
+body.midnight-quiz-active chat-app.mobile .side-nav-menu-button bard-mode-switcher {
+    display: none !important;
+}
+
+body.midnight-quiz-active chat-app.mobile learning-immersive-panel .question-header-row {
+    padding-left: 64px !important;
+}
+
+/* Sonuç ekranındaki başlık da geri butonuyla çakışmasın */
+body.midnight-quiz-active chat-app.mobile learning-immersive-panel .score-card-title {
+    padding-left: 64px !important;
+}
+
+/* Üst çubuk kaldırıldığı için ekstra üst boşluğa gerek yok. */
+body.midnight-quiz-active chat-app.mobile learning-immersive-panel .container.latex {
+    padding-top: 0 !important;
+    padding-bottom: 24px !important;
+}
+
+/* Mobil quizde "Ask Gemini" girişi kullanılmıyor. */
+body.midnight-quiz-active chat-app.mobile .input-area-container {
+    display: none !important;
+}
+
+/* Soru navigasyonu menüsü de tema yüzeyini kullansın. */
+body.midnight-quiz-active .question-navigator {
+    background-color: var(--theme-surface) !important;
+    border: 1px solid var(--theme-border) !important;
+}
+
+body.midnight-quiz-active .question-navigator .question-tile {
+    background-color: var(--theme-surface) !important;
+}
+
+body.midnight-quiz-active .question-navigator .question-tile:not(.current):not(.correct):not(.incorrect) {
+    border-color: var(--theme-border) !important;
+}
+
+/* Çok dar ekranlarda soru menüsü sağ üstteki ayar butonunun altında kalsın. */
+@media (max-width: 440px) {
+    body.midnight-quiz-active .question-navigator {
+        transform: translateY(56px) !important;
+    }
+}
+
 /* ============================================================
    GEM OLUŞTURMA BUTONU (FİNAL TOPLU CSS - DOĞRU İSİMLERLE)
    ============================================================ */
