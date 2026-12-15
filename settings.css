@@ -20,6 +20,19 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+#midnight-settings-btn {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab !important;
+}
+
+#midnight-settings-btn.midnight-dragging {
+    transition: none !important;
+    transform: none !important;
+    cursor: grabbing !important;
+}
+
 #midnight-settings-btn:hover {
     background-color: var(--theme-accent);
     color: var(--theme-bg);
