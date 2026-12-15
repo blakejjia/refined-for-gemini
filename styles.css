@@ -372,6 +372,81 @@ body[class*="theme-lilac"] #midnight-coffee-btn:hover {
     color: var(--theme-text) !important;
 }
 
+/* --- 1.1. YÜZEN "AŞAĞI KAYDIR" BUTONU --- */
+/* Butonun arka planı ve ikonu tema renkleriyle eşleşsin. Global
+   mat-icon/svg kuralı yüzünden ikon arka planla aynı renge düşüyordu. */
+.back-to-bottom-fab button.back-to-bottom-fab {
+    background-color: var(--theme-surface) !important;
+    color: var(--theme-text) !important;
+    border: 1px solid var(--theme-border) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18) !important;
+}
+
+.back-to-bottom-fab mat-icon,
+.back-to-bottom-fab .mat-icon,
+.back-to-bottom-fab gem-icon,
+.back-to-bottom-fab svg,
+.back-to-bottom-fab path {
+    color: var(--theme-text) !important;
+    fill: var(--theme-text) !important;
+}
+
+/* --- 1.2. GOOGLE MENÜLERİ / AÇILIR LİSTELER --- */
+/* Gemini'in kendi menü bileşeni (üç nokta menüsü) */
+gem-menu {
+    background-color: var(--theme-surface) !important;
+    border: 1px solid var(--theme-border) !important;
+    color: var(--theme-text) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+gem-menu gem-menu-item,
+gem-menu gem-menu-item * {
+    color: var(--theme-text) !important;
+    fill: var(--theme-text) !important;
+}
+
+gem-menu gem-menu-item:hover,
+gem-menu gem-menu-item.active {
+    background-color: var(--theme-accent) !important;
+}
+
+gem-menu gem-menu-item:hover *,
+gem-menu gem-menu-item.active * {
+    color: var(--theme-on-accent) !important;
+    fill: var(--theme-on-accent) !important;
+}
+
+/* Angular Material menüleri / model seçici */
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel {
+    background-color: var(--theme-surface) !important;
+    border: 1px solid var(--theme-border) !important;
+    color: var(--theme-text) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+.mat-mdc-menu-panel .mat-mdc-menu-item,
+.mat-mdc-menu-panel .mat-mdc-menu-item .mat-icon,
+.mat-mdc-menu-panel .mat-mdc-menu-item .mdc-list-item__primary-text,
+.mat-mdc-select-panel .mat-mdc-option {
+    color: var(--theme-text) !important;
+    fill: var(--theme-text) !important;
+}
+
+.mat-mdc-menu-panel .mat-mdc-menu-item:hover:not([disabled]),
+.mat-mdc-menu-panel .mat-mdc-menu-item.cdk-focused,
+.mat-mdc-select-panel .mat-mdc-option:hover:not([disabled]) {
+    background-color: var(--theme-accent) !important;
+}
+
+.mat-mdc-menu-panel .mat-mdc-menu-item:hover:not([disabled]) *,
+.mat-mdc-menu-panel .mat-mdc-menu-item.cdk-focused *,
+.mat-mdc-select-panel .mat-mdc-option:hover:not([disabled]) * {
+    color: var(--theme-on-accent) !important;
+    fill: var(--theme-on-accent) !important;
+}
+
 /* --- 2. GİRİŞ YAPILMAMIŞ EKRAN (GREETING) --- */
 /* "Kişisel yapay zeka asistanınız" yazısı */
 .aurora-greeting-container .signed-out-greeting,
