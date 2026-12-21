@@ -189,6 +189,22 @@ div[data-test-id="pillbox"] button {
 }
 
 /* 9. KOD BLOKLARI (Temiz Görünüm) */
+body[class*="theme-"] code-block .formatted-code-block-internal-container,
+body[class*="theme-"] code-block .formatted-code-block-internal-container .code-block-decoration {
+    background: var(--theme-surface) !important;
+    color: var(--theme-text) !important;
+}
+
+body[class*="theme-"] code-block .formatted-code-block-internal-container .code-block-decoration {
+    border-bottom: 1px solid var(--theme-border);
+}
+
+body[class*="theme-"] code-block .formatted-code-block-internal-container :is(pre, code) {
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--theme-text) !important;
+}
+
 code,
 pre {
     background-color: rgba(0, 0, 0, 0.3) !important;
